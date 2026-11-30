@@ -139,7 +139,7 @@ endtask
                   sem6.put(1);
                end
 
-          join
+          join_any
        endtask
 
 //------------------------------ drive write address channel----------------------------

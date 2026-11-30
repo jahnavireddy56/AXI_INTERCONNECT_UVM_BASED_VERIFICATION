@@ -88,7 +88,7 @@
                   sem6.put(1);
                end
 
-          join
+         join_any
        endtask
 
 

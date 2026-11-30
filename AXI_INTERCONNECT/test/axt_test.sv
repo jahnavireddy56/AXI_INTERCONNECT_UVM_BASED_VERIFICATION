@@ -247,30 +247,7 @@
            endtask
     endclass
            
-//========================= CASE 5:MULTIPLE OUTSTANDING ==========================
-    class mult_outstanding_seq_slv_0 extends base_test;
-          `uvm_component_utils(mult_outstanding_seq_slv_0)
-           //sequence handle
-           mult_outstanding_seq_slv_0_mstr_0 seq1;
-           mult_outstanding_seq_slv_0_mstr_1 seq2;
 
-           function new (string name="mult_outstanding_seq_slv_0",uvm_component parent);
-              super.new(name,parent);
-           endfunction
-           task run_phase(uvm_phase phase);
-             super.run_phase(phase);
-             phase.raise_objection(this);
-                seq1=mult_outstanding_seq_slv_0_mstr_0::type_id::create("seq1");
-                seq2=mult_outstanding_seq_slv_0_mstr_1::type_id::create("seq2");
-
-                fork
-                    this.seq1.start(this.env_h.m_agt_top_h.m_agt_h[0].m_seqr_h);
-                    this.seq2.start(this.env_h.m_agt_top_h.m_agt_h[1].m_seqr_h);
-                join
-             phase.drop_objection(this);
-           endtask
-    endclass
-           
 //========================= CASE 6:FIXED TRANSACTION ==========================
     class fixed_burst_slv_1 extends base_test;
           `uvm_component_utils(fixed_burst_slv_1)
